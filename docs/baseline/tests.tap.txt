@@ -1,0 +1,98 @@
+
+> agent-replay@0.1.0 test
+> node --test
+
+TAP version 13
+# Subtest: happy path pauses before writing and completes only after approval
+ok 1 - happy path pauses before writing and completes only after approval
+  ---
+  duration_ms: 1.794417
+  type: 'test'
+  ...
+# Subtest: declining prevents the simulated write
+ok 2 - declining prevents the simulated write
+  ---
+  duration_ms: 0.335
+  type: 'test'
+  ...
+# Subtest: approval outside a pending decision is rejected
+ok 3 - approval outside a pending decision is rejected
+  ---
+  duration_ms: 0.222792
+  type: 'test'
+  ...
+# Subtest: transitions preserve previous snapshots
+ok 4 - transitions preserve previous snapshots
+  ---
+  duration_ms: 0.0685
+  type: 'test'
+  ...
+# Subtest: one timeout recovers with a bounded retry
+ok 5 - one timeout recovers with a bounded retry
+  ---
+  duration_ms: 0.198292
+  type: 'test'
+  ...
+# Subtest: repeated timeouts stop and do not request approval
+ok 6 - repeated timeouts stop and do not request approval
+  ---
+  duration_ms: 0.159583
+  type: 'test'
+  ...
+# Subtest: zero retries means one attempt
+ok 7 - zero retries means one attempt
+  ---
+  duration_ms: 0.149791
+  type: 'test'
+  ...
+# Subtest: malformed or forbidden calls never execute
+ok 8 - malformed or forbidden calls never execute
+  ---
+  duration_ms: 0.07725
+  type: 'test'
+  ...
+# Subtest: malformed output fails after read without publication
+ok 9 - malformed output fails after read without publication
+  ---
+  duration_ms: 0.317125
+  type: 'test'
+  ...
+# Subtest: a one-call budget permits lookup but prevents publication
+ok 10 - a one-call budget permits lookup but prevents publication
+  ---
+  duration_ms: 0.369334
+  type: 'test'
+  ...
+# Subtest: budgets hold across every scenario and configuration
+ok 11 - budgets hold across every scenario and configuration
+  ---
+  duration_ms: 1.99975
+  type: 'test'
+  ...
+# Subtest: contracts reject contradictions and extra fields
+ok 12 - contracts reject contradictions and extra fields
+  ---
+  duration_ms: 0.06275
+  type: 'test'
+  ...
+# Subtest: invalid run settings fail explicitly
+ok 13 - invalid run settings fail explicitly
+  ---
+  duration_ms: 0.106292
+  type: 'test'
+  ...
+# Subtest: export marks simulation and preserves event order
+ok 14 - export marks simulation and preserves event order
+  ---
+  duration_ms: 0.492041
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69.850458

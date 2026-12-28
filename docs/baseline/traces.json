@@ -1,0 +1,211 @@
+{
+  "description": "Deterministic healthy scenario with explicit scripted approval; no external write.",
+  "successful": {
+    "execution": [
+      {
+        "action": "create",
+        "state": "ready",
+        "calls": 0
+      },
+      {
+        "action": "step",
+        "state": "validate_call",
+        "calls": 0
+      },
+      {
+        "action": "step",
+        "state": "read_pending",
+        "calls": 0
+      },
+      {
+        "action": "step",
+        "state": "awaiting_approval",
+        "calls": 1
+      },
+      {
+        "action": "step",
+        "state": "awaiting_approval",
+        "calls": 1
+      },
+      {
+        "action": "approve",
+        "state": "write_pending",
+        "calls": 1
+      },
+      {
+        "action": "step",
+        "state": "completed",
+        "calls": 2
+      }
+    ],
+    "trace": {
+      "format": "agent-replay-v1",
+      "simulation": true,
+      "scenarioId": "healthy",
+      "maxCalls": 3,
+      "maxRetries": 1,
+      "state": "completed",
+      "calls": 2,
+      "attempts": 1,
+      "approved": true,
+      "result": {
+        "status": "ready",
+        "blockers": 0
+      },
+      "events": [
+        {
+          "number": 1,
+          "kind": "plan",
+          "message": "Proposed a lookup call. Validate the tool and arguments before execution.",
+          "data": {
+            "tool": "lookup_ticket",
+            "arguments": {
+              "ticket_id": "DEMO-42"
+            }
+          }
+        },
+        {
+          "number": 2,
+          "kind": "check",
+          "message": "Tool allowlist and argument checks passed.",
+          "data": null
+        },
+        {
+          "number": 3,
+          "kind": "tool",
+          "message": "Simulated lookup_ticket attempt 1.",
+          "data": {
+            "status": "ready",
+            "blockers": 0
+          }
+        },
+        {
+          "number": 4,
+          "kind": "approval",
+          "message": "Review the summary before permitting a simulated write.",
+          "data": {
+            "summary": "DEMO-42: ready; 0 blockers."
+          }
+        },
+        {
+          "number": 5,
+          "kind": "decision",
+          "message": "Human approved this simulated summary.",
+          "data": null
+        },
+        {
+          "number": 6,
+          "kind": "tool",
+          "message": "Simulated publish_summary completed. Nothing was sent externally.",
+          "data": {
+            "summary": "DEMO-42: ready; 0 blockers."
+          }
+        }
+      ],
+      "summary": "DEMO-42: ready; 0 blockers."
+    }
+  },
+  "oneCallBudget": {
+    "execution": [
+      {
+        "action": "create",
+        "state": "ready",
+        "calls": 0
+      },
+      {
+        "action": "step",
+        "state": "validate_call",
+        "calls": 0
+      },
+      {
+        "action": "step",
+        "state": "read_pending",
+        "calls": 0
+      },
+      {
+        "action": "step",
+        "state": "awaiting_approval",
+        "calls": 1
+      },
+      {
+        "action": "step",
+        "state": "awaiting_approval",
+        "calls": 1
+      },
+      {
+        "action": "approve",
+        "state": "write_pending",
+        "calls": 1
+      },
+      {
+        "action": "step",
+        "state": "failed",
+        "calls": 1
+      }
+    ],
+    "trace": {
+      "format": "agent-replay-v1",
+      "simulation": true,
+      "scenarioId": "healthy",
+      "maxCalls": 1,
+      "maxRetries": 1,
+      "state": "failed",
+      "calls": 1,
+      "attempts": 1,
+      "approved": true,
+      "result": {
+        "status": "ready",
+        "blockers": 0
+      },
+      "events": [
+        {
+          "number": 1,
+          "kind": "plan",
+          "message": "Proposed a lookup call. Validate the tool and arguments before execution.",
+          "data": {
+            "tool": "lookup_ticket",
+            "arguments": {
+              "ticket_id": "DEMO-42"
+            }
+          }
+        },
+        {
+          "number": 2,
+          "kind": "check",
+          "message": "Tool allowlist and argument checks passed.",
+          "data": null
+        },
+        {
+          "number": 3,
+          "kind": "tool",
+          "message": "Simulated lookup_ticket attempt 1.",
+          "data": {
+            "status": "ready",
+            "blockers": 0
+          }
+        },
+        {
+          "number": 4,
+          "kind": "approval",
+          "message": "Review the summary before permitting a simulated write.",
+          "data": {
+            "summary": "DEMO-42: ready; 0 blockers."
+          }
+        },
+        {
+          "number": 5,
+          "kind": "decision",
+          "message": "Human approved this simulated summary.",
+          "data": null
+        },
+        {
+          "number": 6,
+          "kind": "stop",
+          "message": "Tool-call budget exhausted before simulated publication.",
+          "data": null
+        }
+      ],
+      "summary": "DEMO-42: ready; 0 blockers."
+    }
+  }
+}

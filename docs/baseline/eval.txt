@@ -1,0 +1,11 @@
+
+> agent-replay@0.1.0 eval
+> node evaluate.js
+
+PASS healthy: completed, 2 tool calls
+PASS recovery: completed, 3 tool calls
+PASS exhausted: failed, 2 tool calls
+PASS badArguments: failed, 0 tool calls
+PASS badResult: failed, 1 tool calls
+PASS forbidden: failed, 0 tool calls
+6/6 scripted workflow expectations matched. This does not measure model or agent quality.

@@ -81,6 +81,8 @@ This is not a production authorization system. State is inspectable and modifiab
 
 ## Learning in public
 
+Start with [What an agent harness actually does: reproducing Agent Replay](docs/blog/2026-12-28-what-an-agent-harness-does.md), a walkthrough of the baseline checks, successful execution, and an approved run that stops when its call budget is exhausted. The [baseline record](docs/baseline/README.md) includes reproducible traces and captured results.
+
 This follows my response-evaluation and retrieval experiments with a closer look at orchestration. See [the build note](LEARNING.md) for the design choices and next experiment.
 
 **Next:** connect a model to proposed-call generation while keeping validation, approval, and budgets enforced by application code. Evaluate whether model-generated calls satisfy the same contracts.
